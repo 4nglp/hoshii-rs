@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hoshii (欲しい): a local-first password vault for Windows</title>
+    <meta
+      name="description"
+      content="Hoshii keeps your logins in one encrypted file on your own disk. Argon2id and XChaCha20-Poly1305, written in Rust and Tauri. No server, no account, no network."
+    />
+    <meta name="theme-color" content="#3d35d6" />
+    <meta property="og:title" content="Hoshii (欲しい): a local-first password vault" />
+    <meta property="og:description" content="Your passwords, encrypted on your own disk. Rust + Tauri, no server, no network." />
+    <meta property="og:image" content="img/lock-screen.png" />
+    <link rel="icon" type="image/png" href="img/icon.png" />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Hoshii home">
+        <span class="brand-jp" aria-hidden="true">欲しい</span>
+        <span class="brand-en">HOSHII</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/4nglp/hoshii-rs">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-tone" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <p class="wordmark" aria-hidden="true">欲しい</p>
+          <h1 id="hero-title">
+            Your passwords,<br />
+            <span class="mark">on your disk.</span>
+          </h1>
+          <p class="lede">
+            Hoshii is a small password vault for Windows. Everything lives in one encrypted file on your computer: no
+            server, no account, no network.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary btn-xl" id="download" href="https://github.com/4nglp/hoshii-rs/releases/latest/download/Hoshii_x64-setup.exe">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-xl" href="https://github.com/4nglp/hoshii-rs">View the source</a>
+          </div>
+          <p class="meta" aria-live="polite">
+            <span id="version">v0.1.0</span> · 64-bit installer<span id="size"></span> · Windows 10 and 11 · Free and open source
+          </p>
+        </div>
+
+        <figure class="hero-shot panel">
+          <img src="img/lock-screen.png" width="1040" height="700" alt="The Hoshii lock screen: the 欲しい wordmark over a halftone backdrop and a master password field." />
+        </figure>
+      </section>
+
+      <!-- -------------------------------------------------------- features -->
+      <section class="section" id="features" aria-labelledby="features-title">
+        <p class="kicker">Chapter 1</p>
+        <h2 id="features-title">Everything a vault should do. Nothing it shouldn't.</h2>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>One master password</h3>
+            <p>Your key is derived with Argon2id, tuned to about half a second on your machine. The password is never stored, and neither is any hash of it.</p>
+          </article>
+          <article class="card">
+            <h3>Encrypted per entry</h3>
+            <p>Each login is sealed with XChaCha20-Poly1305 and a fresh random nonce. Edit the file by hand and Hoshii notices.</p>
+          </article>
+          <article class="card">
+            <h3>Instant search</h3>
+            <p>Titles are searchable as you type. Usernames, passwords, URLs and notes stay encrypted.</p>
+          </article>
+          <article class="card">
+            <h3>Clipboard that cleans up</h3>
+            <p>Copied secrets clear after 20 seconds, but only if you haven't copied something else since. They're kept out of Win+V history too.</p>
+          </article>
+          <article class="card">
+            <h3>Auto-lock</h3>
+            <p>Locks after 5 idle minutes, on Ctrl L, and on exit. Locking wipes the key from memory.</p>
+          </article>
+          <article class="card">
+            <h3>Generator built in</h3>
+            <p>Length, four character sets and an entropy readout, all from the OS's secure random generator.</p>
+          </article>
+        </div>
+
+        <div class="shots">
+          <figure class="panel">
+            <img src="img/entry-copied.png" width="1040" height="700" loading="lazy" alt="An entry open in Hoshii, with a toast saying the password was copied and the clipboard clears in 19 seconds." />
+            <figcaption>Copy, and watch the clipboard count down.</figcaption>
+          </figure>
+          <figure class="panel">
+            <img src="img/generator.png" width="1040" height="700" loading="lazy" alt="The password generator: a 20-character password, an entropy readout of 130 bits, and character-set toggles." />
+            <figcaption>Strong passwords, with the entropy shown.</figcaption>
+          </figure>
+          <figure class="panel">
+            <img src="img/create-vault.png" width="1040" height="700" loading="lazy" alt="The first-run screen: create a master password with a strength meter rated Strong." />
+            <figcaption>First run: one password, with honest feedback on its strength.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------- security -->
+      <section class="section section-tone" id="security" aria-labelledby="security-title">
+        <p class="kicker">Chapter 2</p>
+        <h2 id="security-title">What Hoshii protects, and what it can't.</h2>
+
+        <div class="grid-2">
+          <article class="card card-good">
+            <h3>Protects against</h3>
+            <ul>
+              <li><strong>A stolen or copied disk, backup or vault file.</strong> Without your master password it's ciphertext, and every guess costs a full Argon2id run.</li>
+              <li><strong>Tampering with the vault file.</strong> Edited data, swapped rows and weakened settings are all detected.</li>
+              <li><strong>Secrets left on the clipboard</strong> and <strong>a session left unlocked</strong> while you're away.</li>
+            </ul>
+          </article>
+          <article class="card card-bad">
+            <h3>Doesn't protect against</h3>
+            <ul>
+              <li><strong>Malware or a keylogger</strong> running while the vault is unlocked, or while you type the password.</li>
+              <li><strong>A weak master password.</strong> Argon2id slows guessing down; it can't save “password1”.</li>
+              <li><strong>Forgetting the master password.</strong> There is no recovery, by design.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="spec panel">
+          <dl>
+            <div><dt>Key derivation</dt><dd>Argon2id · 64 MiB · calibrated to about 0.5 s</dd></div>
+            <div><dt>Encryption</dt><dd>XChaCha20-Poly1305 · random 192-bit nonce per write</dd></div>
+            <div><dt>Integrity</dt><dd>Each entry is bound to its id and title as associated data</dd></div>
+            <div><dt>Memory</dt><dd>The key lives in <code>secrecy</code>/<code>zeroize</code> and is wiped on lock</dd></div>
+            <div><dt>App shell</dt><dd>Tauri 2 · the window may call 12 commands and nothing else · strict CSP</dd></div>
+            <div><dt>Network</dt><dd>None. Hoshii never makes a network request.</dd></div>
+          </dl>
+        </div>
+        <p class="note">
+          Titles are stored unencrypted so search can be instant; everything else is encrypted. The full design and threat model are in the
+          <a href="https://github.com/4nglp/hoshii-rs#readme">README</a>.
+        </p>
+      </section>
+
+      <!-- --------------------------------------------------------- install -->
+      <section class="section" id="install" aria-labelledby="install-title">
+        <p class="kicker">Chapter 3</p>
+        <h2 id="install-title">Install</h2>
+
+        <ol class="steps">
+          <li class="card">
+            <h3>Download</h3>
+            <p>
+              Get <a id="download-2" href="https://github.com/4nglp/hoshii-rs/releases/latest/download/Hoshii_x64-setup.exe"><code>Hoshii_x64-setup.exe</code></a>.
+              It installs for your user only, so no administrator rights are needed.
+            </p>
+          </li>
+          <li class="card">
+            <h3>Get past SmartScreen</h3>
+            <p>
+              The installer isn't code-signed yet, so Windows may say <em>“Windows protected your PC”</em>. Choose
+              <strong>More info → Run anyway</strong>, but only for a file you downloaded from this page or the GitHub releases.
+            </p>
+          </li>
+          <li class="card">
+            <h3>Verify (optional)</h3>
+            <p>Check that the file matches the published SHA-256 checksum:</p>
+            <pre><code>Get-FileHash .\Hoshii_x64-setup.exe -Algorithm SHA256</code></pre>
+            <p class="hash">Expected: <code id="sha256">see the release notes</code></p>
+          </li>
+        </ol>
+        <p class="note">Prefer to build it yourself? The README has the three commands it takes.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-mark" aria-hidden="true">欲しい</p>
+      <p>
+        Hoshii is a Rust + Tauri remake of <a href="https://github.com/4nglp/Hoshii-py">Hoshii-py</a>, built by
+        <a href="https://github.com/4nglp">4nglp</a> in Casablanca.
+      </p>
+      <p class="small">Font: Bricolage Grotesque (SIL Open Font License), hosted with this page. This page loads nothing from third parties except release info from GitHub.</p>
+    </footer>
+
+    <script src="release.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+# Push a tag like v0.1.0 to build the Windows installer and publish it as a
+# GitHub Release. The asset name is stable (Hoshii_x64-setup.exe) so the site
+# can always link to /releases/latest/download/Hoshii_x64-setup.exe.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Check
+        run: |
+          cargo test --workspace
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Check tag matches app version
+        shell: pwsh
+        run: |
+          $v = (Get-Content src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match tauri.conf.json version $v" }
+
+      - name: Build installer
+        run: npm run tauri build
+
+      - name: Stage installer and checksum
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Copy-Item $exe.FullName Hoshii_x64-setup.exe
+          $hash = (Get-FileHash Hoshii_x64-setup.exe -Algorithm SHA256).Hash
+          "$hash  Hoshii_x64-setup.exe" | Out-File -Encoding ascii Hoshii_x64-setup.exe.sha256
+          "HASH=$hash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          Windows 64-bit installer (per-user, no admin rights needed).
+
+          SHA-256 of ``Hoshii_x64-setup.exe``:
+          ``$env:HASH``
+
+          The installer is not code-signed yet, so SmartScreen may warn on first run.
+          "@
+          gh release create $env:GITHUB_REF_NAME Hoshii_x64-setup.exe Hoshii_x64-setup.exe.sha256 `
+            --title "Hoshii $env:GITHUB_REF_NAME" --notes $notes

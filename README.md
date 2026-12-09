@@ -8,7 +8,7 @@ It is a ground-up remake of [Hoshii-py](https://github.com/4nglp/Hoshii-py) (Pyt
 
 | Create vault | Lock screen |
 | --- | --- |
-| ![Create vault screen with strength meter](docs/screenshots/create-vault.png) | ![Lock screen after a wrong password](docs/screenshots/lock-screen.png) |
+| ![Create vault screen with strength meter](docs/screenshots/create-vault.png) | ![Lock screen](docs/screenshots/lock-screen.png) |
 | **Entry view and copy countdown** | **Password generator** |
 | ![Entry view with the clipboard countdown toast](docs/screenshots/entry-copied.png) | ![Password generator panel](docs/screenshots/generator.png) |
 
@@ -21,6 +21,12 @@ It is a ground-up remake of [Hoshii-py](https://github.com/4nglp/Hoshii-py) (Pyt
 - **Auto-lock** after 5 idle minutes (configurable), on demand with Ctrl L, and on exit. Locking wipes the key from memory.
 - **Password generator** with a length setting, four character sets and an entropy readout. It uses the OS's cryptographic random generator, and every selected set is guaranteed to appear.
 - **Keyboard first.** Every action has a keyboard path and focus is always visible. See [shortcuts](#keyboard-shortcuts).
+
+## Download
+
+Get the Windows installer from the **[download page](https://4nglp.github.io/hoshii-rs/)** or the [latest release](https://github.com/4nglp/hoshii-rs/releases/latest). It is a 2 MB per-user installer that needs no admin rights.
+
+The installer isn't code-signed yet, so SmartScreen may warn on first run ("More info → Run anyway"). Each release publishes the installer's SHA-256 so you can check it with `Get-FileHash`.
 
 ## Running it
 
@@ -60,7 +66,16 @@ npx.cmd tsc --noEmit -p .
 npm.cmd run tauri build
 ```
 
-This bundles Windows installers (MSI and NSIS) under `target/release/bundle/`. The first run downloads WiX and NSIS. Release bundling hasn't been exercised yet: v1 was developed and verified with `tauri dev`.
+This produces `target/release/bundle/nsis/Hoshii_<version>_x64-setup.exe`, a 2.2 MB per-user installer. The first run downloads NSIS.
+
+### Publishing a release
+
+1. Bump `version` in `src-tauri/tauri.conf.json`.
+2. Push a matching tag, for example `v0.2.0`.
+
+`.github/workflows/release.yml` then runs the tests and clippy, builds the installer, and publishes a GitHub Release. The asset always has the stable name `Hoshii_x64-setup.exe`, plus a `.sha256` file.
+
+The download page in `site/` (plain HTML and CSS, no build step) is deployed to GitHub Pages by `.github/workflows/pages.yml`. Its button always points to `/releases/latest/download/Hoshii_x64-setup.exe`.
 
 ### Where things live
 
