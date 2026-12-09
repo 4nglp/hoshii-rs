@@ -6,3 +6,4 @@ src-tauri/gen/
 *.hoshii
 *.db
 .DS_Store
+*.tsbuildinfo

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+/* Bundled locally by Vite: the app makes no network requests, fonts included. */
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme {
+  --color-paper: #e9ecf2;
+  --color-paper-hi: #f7f8fb;
+  --color-ink: #171a33;
+  --color-ink-soft: #4a4e6e;
+  --color-majorelle: #3d35d6;
+  --color-majorelle-dk: #2c25a8;
+  --color-saffron: #f2b417;
+  --color-danger: #b3261e;
+
+  --font-sans: "Bricolage Grotesque Variable", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  /* The 欲しい glyphs aren't in Bricolage; use a Japanese system font for them. */
+  --font-jp: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+  /* One clear focus style for everything focusable from the keyboard. */
+  :focus-visible {
+    outline: 3px solid var(--color-majorelle);
+    outline-offset: 3px;
+  }
+  /* Primary buttons: the outline sits outside a paper gap, so Majorelle still
+     reads clearly; thicken it so it doesn't merge with the hard shadow. */
+  .btn:focus-visible {
+    outline-width: 4px;
+  }
+  /* Focus inside a Majorelle fill (selected list row): white inset ring. */
+  .on-majorelle:focus-visible {
+    outline-color: #fff;
+  }
+  /* WebView2/Edge adds its own reveal "eye"; we have a Show button. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* Manga panel: thick ink border, square corners, hard offset shadow. */
+  .panel {
+    @apply border-3 border-ink bg-paper-hi;
+    box-shadow: 6px 6px 0 var(--color-ink);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border-3 border-ink bg-paper-hi px-4 py-2
+      font-semibold text-ink select-none transition-transform duration-75;
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+  .btn:hover:not(:disabled) {
+    @apply bg-white;
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  .btn:disabled {
+    @apply opacity-50;
+  }
+  .btn-primary {
+    @apply bg-majorelle text-white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-majorelle-dk;
+  }
+  .btn-danger {
+    @apply bg-danger text-white;
+  }
+  .btn-danger:hover:not(:disabled) {
+    @apply bg-danger;
+    filter: brightness(0.92);
+  }
+  .btn-sm {
+    @apply px-2.5 py-1 text-sm;
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+  .btn-sm:active:not(:disabled) {
+    transform: translate(2px, 2px);
+  }
+
+  .input {
+    @apply w-full border-3 border-ink bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60;
+  }
+  .input:disabled {
+    @apply bg-paper opacity-70;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-bold tracking-[0.14em] text-ink uppercase;
+  }
+
+  .kbd {
+    @apply inline-block border-2 border-ink bg-paper-hi px-1 font-mono text-[0.7rem] leading-4 text-ink;
+  }
+
+  /* Screentone: a fine halftone dot grid, faded toward the centre. */
+  .screentone {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle, rgb(23 26 51 / 0.16) 1.1px, transparent 1.5px);
+    background-size: 9px 9px;
+  }
+  .screentone-fade {
+    background: radial-gradient(ellipse at center, var(--color-paper) 30%, transparent 75%);
+  }
+
+  /* Speed lines behind the wordmark. */
+  .speedlines {
+    background-image: repeating-conic-gradient(from 0deg at 50% 50%, rgb(23 26 51 / 0.07) 0deg 2deg, transparent 2deg 9deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.shake {
+  animation: shake 0.32s ease-in-out;
+}

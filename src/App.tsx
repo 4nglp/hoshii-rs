@@ -1,30 +1,37 @@
-// Milestone 2 placeholder: shows live backend status. The real UI lands in Milestone 3.
-import { useEffect, useState } from "react";
-import { api, isApiError, type Status } from "./api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "./api";
+import { useStatus } from "./lib/useStatus";
+import { CreateVault } from "./screens/CreateVault";
+import { LockScreen } from "./screens/LockScreen";
+import { Vault } from "./screens/Vault";
 
 export default function App() {
-  const [status, setStatus] = useState<Status | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useStatus();
+  const [autoLockedAfter, setAutoLockedAfter] = useState<number | null>(null);
+  const wasUnlocked = useRef(false);
+  const manualLock = useRef(false);
 
+  // Notice when the backend locked the vault on its own (idle timeout).
   useEffect(() => {
-    const tick = () =>
-      api
-        .status()
-        .then((s) => {
-          setStatus(s);
-          setError(null);
-        })
-        .catch((e) => setError(isApiError(e) ? e.message : String(e)));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+    if (!status) return;
+    if (status.unlocked) {
+      wasUnlocked.current = true;
+      manualLock.current = false;
+      setAutoLockedAfter(null);
+    } else if (wasUnlocked.current) {
+      wasUnlocked.current = false;
+      if (!manualLock.current) setAutoLockedAfter(status.autoLockMinutes);
+    }
+  }, [status]);
 
-  return (
-    <main style={{ fontFamily: "system-ui", padding: 24 }}>
-      <h1>欲しい Hoshii</h1>
-      <p>Backend status (UI arrives in Milestone 3):</p>
-      <pre>{error ?? JSON.stringify(status, null, 2)}</pre>
-    </main>
-  );
+  const lock = useCallback(() => {
+    manualLock.current = true;
+    api.lock().then(setStatus).catch(() => {});
+  }, [setStatus]);
+
+  if (!status) return <div className="screentone h-full" aria-busy="true" />;
+  if (!status.vaultExists) return <CreateVault onCreated={setStatus} />;
+  if (!status.unlocked) return <LockScreen onUnlocked={setStatus} autoLockedAfter={autoLockedAfter} />;
+  // The Vault subtree (and every decrypted value in it) unmounts on lock.
+  return <Vault status={status} setStatus={setStatus} onLock={lock} />;
 }
