@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hoshii-core"]
+members = ["crates/hoshii-core", "src-tauri"]
 
 [workspace.package]
 version = "0.1.0"
@@ -20,6 +20,11 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 thiserror = "2"
 uuid = { version = "1", features = ["v4"] }
 tempfile = "3"
+
+# Unoptimised Argon2 is ~10x slower, which would make `tauri dev` calibrate to
+# the minimum pass count and unlock slowly. Optimise dependencies in dev too.
+[profile.dev.package."*"]
+opt-level = 3
 
 [profile.release]
 codegen-units = 1

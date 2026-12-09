@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Hoshii app icon: an ink-bordered panel, a Majorelle keyhole, a saffron spark. -->
+  <rect x="64" y="64" width="896" height="896" fill="#e9ecf2" stroke="#171a33" stroke-width="56"/>
+  <g fill="#171a33" opacity="0.18">
+    <circle cx="180" cy="180" r="14"/><circle cx="240" cy="180" r="14"/><circle cx="300" cy="180" r="14"/>
+    <circle cx="180" cy="240" r="14"/><circle cx="240" cy="240" r="14"/><circle cx="180" cy="300" r="14"/>
+    <circle cx="844" cy="844" r="14"/><circle cx="784" cy="844" r="14"/><circle cx="724" cy="844" r="14"/>
+    <circle cx="844" cy="784" r="14"/><circle cx="784" cy="784" r="14"/><circle cx="844" cy="724" r="14"/>
+  </g>
+  <circle cx="512" cy="430" r="170" fill="#3d35d6" stroke="#171a33" stroke-width="40"/>
+  <path d="M452 540 L412 800 L612 800 L572 540 Z" fill="#3d35d6" stroke="#171a33" stroke-width="40" stroke-linejoin="miter"/>
+  <circle cx="512" cy="430" r="58" fill="#e9ecf2"/>
+  <path d="M790 150 L812 232 L894 254 L812 276 L790 358 L768 276 L686 254 L768 232 Z" fill="#f2b417" stroke="#171a33" stroke-width="20"/>
+</svg>

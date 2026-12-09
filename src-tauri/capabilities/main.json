@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The only capability: the main window may call exactly Hoshii's 12 commands. No core:default, no fs, no shell, no events, no plugins.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-create-vault",
+    "allow-unlock",
+    "allow-lock",
+    "allow-status",
+    "allow-list-entries",
+    "allow-get-entry",
+    "allow-create-entry",
+    "allow-update-entry",
+    "allow-delete-entry",
+    "allow-search",
+    "allow-generate-password",
+    "allow-copy-secret"
+  ]
+}

@@ -1,0 +1,21 @@
+[package]
+name = "hoshii"
+description = "Hoshii (欲しい): a local-first password vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+hoshii-core = { path = "../crates/hoshii-core" }
+tauri = { version = "2", features = [] }
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+arboard = { version = "3", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true
